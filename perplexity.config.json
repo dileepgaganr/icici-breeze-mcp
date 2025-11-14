@@ -1,0 +1,18 @@
+{
+  "args" : [
+    "exec",
+    "-i",
+    "breeze-mcp-server",
+    "node",
+    "dist/index.js"
+  ],
+  "command" : "docker",
+  "env" : {
+    "BREEZE_API_KEY" : "BREEZE_API_KEY",
+    "BREEZE_API_SECRET" : "BREEZE_API_SECRET",
+    "BREEZE_SESSION_TOKEN" : "BREEZE_SESSION_TOKEN",
+    "NODE_ENV" : "production",
+    "NODE_OPTIONS" : "--dns-result-order=ipv4first"
+  },
+  "useBuiltInNode" : true
+}

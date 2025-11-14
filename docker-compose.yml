@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  breeze-mcp-server:
+    build: .
+    container_name: breeze-mcp-server
+    network_mode: "host"
+    environment:
+      - BREEZE_API_KEY={BREEZE_API_KEY}
+      - BREEZE_API_SECRET={BREEZE_API_SECRET}
+      - BREEZE_SESSION_TOKEN={BREEZE_SESSION_TOKEN}
+      - NODE_ENV=production
+      - NODE_OPTIONS=--dns-result-order=ipv4first
+    volumes:
+      - ./logs:/app/logs
+    restart: unless-stopped
+    stdin_open: true
+    tty: true
