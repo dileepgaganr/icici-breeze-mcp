@@ -5,3 +5,8 @@ dist/
 .DS_Store
 .docker-compose_local.yml
 docker-compose_local.yml
+
+logs/
+
+# local TLS private key
+cert/*.key

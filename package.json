@@ -1,23 +1,35 @@
 {
   "name": "breeze-mcp-server",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "MCP Server for ICICI Breeze API Integration",
   "type": "module",
-  "main": "dist/index.js",
+  "main": "dist/server.js",
   "scripts": {
-    "build": "tsc",
-    "start": "node dist/index.js",
-    "dev": "tsx src/index.ts",
-    "clean": "rm -rf dist"
+    "start": "node dist/server.js",
+    "dev": "node src/server.js",
+    "build": "mkdir -p dist && cp -R src/. dist/",
+    "clean": "rm -rf dist",
+    "rebuild": "npm run clean && npm run build",
+    "login": "node src/login-cli.js",
+    "pins-web": "node src/pins-web-cli.js",
+    "test": "node --test test/*.test.js"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^0.5.0",
+    "@modelcontextprotocol/sdk": "^1.22.0",
+    "adm-zip": "^0.5.17",
     "breezeconnect": "^1.0.5",
-    "dotenv": "^16.0.3"
+    "csv-parse": "^6.2.1",
+    "dotenv": "^16.0.3",
+    "express": "^4.18.2",
+    "node-html-parser": "^9.0.7",
+    "playwright": "^1.65.1",
+    "socket.io-client": "^4.8.3",
+    "zod": "^3.23.0"
   },
   "devDependencies": {
-    "@types/node": "^20.0.0",
-    "typescript": "^5.9.3",
-    "tsx": "^4.7.0"
+    "@types/node": "^20.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
   }
 }

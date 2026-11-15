@@ -1,18 +1,39 @@
-version: '3.8'
-
 services:
   breeze-mcp-server:
     build: .
     container_name: breeze-mcp-server
-    network_mode: "host"
+    env_file:
+      - .env
     environment:
-      - BREEZE_API_KEY={BREEZE_API_KEY}
-      - BREEZE_API_SECRET={BREEZE_API_SECRET}
-      - BREEZE_SESSION_TOKEN={BREEZE_SESSION_TOKEN}
-      - NODE_ENV=production
-      - NODE_OPTIONS=--dns-result-order=ipv4first
-    volumes:
-      - ./logs:/app/logs
+      - TZ=Asia/Kolkata
+      # Shared headless browser (../../shared-browser). Token comes from the
+      # read-only mounted file below, never from this project's .env.
+      - SHARED_BROWSER_HOST=shared-browser:3000
+      - SHARED_BROWSER_TOKEN_FILE=/run/secrets/shared-browser.env
+    ports:
+      - "9080:9080"
+    # Always-on: auth daemon (/login on 9080) + session refresher that
+    # auto-logs-in both accounts (default / PINS) via headless Chromium.
+    # The full MCP server still runs on demand via "docker exec -i breeze-mcp-server node dist/server.js".
+    entrypoint: ["node", "dist/container-main.js"]
+    networks:
+      - default
+      - mcp-headless
     restart: unless-stopped
     stdin_open: true
-    tty: true
+    tty: false
+    shm_size: "1gb"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:9080/status').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    volumes:
+      - ./logs:/app/logs
+      - ./.env:/app/.env
+      - ../../shared-browser/.env:/run/secrets/shared-browser.env:ro
+
+networks:
+  mcp-headless:
+    external: true
